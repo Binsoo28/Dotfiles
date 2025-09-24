@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiểm Tra Kết Nối Bluetooth Tai Nghe</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎧 Kiểm Tra Kết Nối Bluetooth Tai Nghe</h1>
+            <p class="subtitle">Ứng dụng kiểm tra khả năng kết nối với tai nghe qua Web Bluetooth API</p>
+        </header>
+
+        <main>
+            <div class="status-section">
+                <div id="status" class="status-display">
+                    <span class="status-dot disconnected"></span>
+                    <span class="status-text">Chưa kết nối</span>
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <button id="connectBtn" class="btn btn-primary">
+                    🔍 Tìm Kiếm & Kết Nối Thiết Bị
+                </button>
+                <button id="disconnectBtn" class="btn btn-secondary" disabled>
+                    ❌ Ngắt Kết Nối
+                </button>
+            </div>
+
+            <div class="device-info-section">
+                <div class="card">
+                    <h3>📱 Thông Tin Thiết Bị</h3>
+                    <div id="deviceInfo" class="device-info">
+                        <p><strong>Tên:</strong> <span id="deviceName">---</span></p>
+                        <p><strong>ID:</strong> <span id="deviceId">---</span></p>
+                        <p><strong>Trạng thái:</strong> <span id="connectionStatus">Chưa kết nối</span></p>
+                        <p><strong>GATT Server:</strong> <span id="gattStatus">---</span></p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🎵 Hỗ Trợ HFP (Hands-Free Profile)</h3>
+                    <div id="hfpInfo" class="hfp-info">
+                        <div class="hfp-status">
+                            <span class="hfp-indicator" id="hfpIndicator">❓</span>
+                            <span id="hfpStatus">Chưa kiểm tra</span>
+                        </div>
+                        <div id="hfpDetails" class="hfp-details" style="display: none;">
+                            <p><strong>Audio Gateway:</strong> <span id="audioGateway">---</span></p>
+                            <p><strong>Hands-Free Unit:</strong> <span id="handsFreeUnit">---</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔧 Dịch Vụ & Đặc Tính</h3>
+                    <div id="servicesInfo" class="services-info">
+                        <div id="servicesList" class="services-list">
+                            <p class="no-data">Chưa có dữ liệu dịch vụ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="logs-section">
+                <div class="card">
+                    <h3>📜 Nhật Ký Hoạt Động</h3>
+                    <div id="logs" class="logs-container">
+                        <p class="log-entry">📋 Sẵn sàng kiểm tra kết nối Bluetooth...</p>
+                    </div>
+                    <button id="clearLogsBtn" class="btn btn-small">🧹 Xóa Nhật Ký</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="instructions">
+                <h3>📖 Hướng Dẫn Sử Dụng</h3>
+                <ol>
+                    <li>Đảm bảo tai nghe Bluetooth đã được bật và ở chế độ ghép nối</li>
+                    <li>Nhấn nút <strong>"Tìm Kiếm & Kết Nối Thiết Bị"</strong></li>
+                    <li>Chọn tai nghe từ danh sách thiết bị hiển thị</li>
+                    <li>Xem thông tin chi tiết về thiết bị và khả năng hỗ trợ HFP</li>
+                    <li>Sử dụng nút <strong>"Ngắt Kết Nối"</strong> để ngắt kết nối khi cần</li>
+                </ol>
+                <div class="requirements">
+                    <h4>⚠️ Yêu Cầu Hệ Thống</h4>
+                    <ul>
+                        <li>Trình duyệt hỗ trợ Web Bluetooth API (Chrome, Edge, Opera)</li>
+                        <li>Kết nối HTTPS (Web Bluetooth chỉ hoạt động trên HTTPS)</li>
+                        <li>Bluetooth được bật trên máy tính</li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
